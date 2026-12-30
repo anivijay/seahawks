@@ -1,0 +1,55 @@
+name: Update scores and deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    # Every 5 minutes, January 1-12 (UTC). The script only calls the feed around games.
+    - cron: '*/5 * 1-12 1 *'
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: site
+  cancel-in-progress: false
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - run: node scripts/test.mjs
+      - name: Fetch scores
+        id: scores
+        # A feed problem must not block a deploy of the page itself.
+        continue-on-error: ${{ github.event_name != 'schedule' }}
+        run: |
+          node scripts/update.mjs ${{ github.event_name != 'schedule' && '--force' || '' }}
+          if git diff --quiet -- site/results.json; then echo "changed=false" >> "$GITHUB_OUTPUT"; else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Save scores
+        if: steps.scores.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update scores" -- site/results.json
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - uses: actions/configure-pages@v5
+        if: github.event_name != 'schedule' || steps.scores.outputs.changed == 'true'
+      - uses: actions/upload-pages-artifact@v4
+        if: github.event_name != 'schedule' || steps.scores.outputs.changed == 'true'
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
+        id: deploy
+        if: github.event_name != 'schedule' || steps.scores.outputs.changed == 'true'

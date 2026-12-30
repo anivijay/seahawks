@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Seahawks playoff picture</title>
+<meta name="description" content="Pick winners in the last two weeks of the 2026 NFL season and see the NFC playoff bracket change, with a focus on the Seattle Seahawks.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#081a2e);--ink:light-dark(#0b2038,#edf3f8);--mute:light-dark(#4b5d70,#a9bccd);--line:light-dark(#cbd5de,#2a4763);--btn:light-dark(#eef2f5,#0f2a46)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}.in{max-width:1160px;margin:auto}
+h1,h2,h3,.n,.b{font-family:"Saira Condensed","Arial Narrow",sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:30px;margin-bottom:6px}p{margin:0;max-width:68ch}.q{color:var(--mute);margin-bottom:14px}a{color:inherit}
+.b{display:inline-grid;place-items:center;flex:none;width:44px;height:32px;border-radius:6px;color:#fff;font-weight:700;font-size:18px;background:var(--c);box-shadow:inset 0 0 0 1px #ffffff50}
+button{font:600 16px Inter,sans-serif;cursor:pointer;color:inherit}button:focus-visible{outline:3px solid #69be28;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{background:#002244;color:#fff;padding-bottom:12px}.top p{margin-top:8px}
+.bd{position:sticky;top:0;z-index:5;background:#002244;color:#fff;padding:6px max(4vw,16px) 14px}
+.cs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.c{background:#0b3158;border-radius:10px;padding:8px 12px}.c.sea{box-shadow:inset 0 0 0 3px #69be28}
+.c h3{font:600 13px Inter,sans-serif;color:#b9c8d6;white-space:nowrap}
+.k{display:flex;align-items:center;gap:10px;padding:4px 0}.k .n{font-size:26px;font-weight:700;width:14px}.k b{flex:1}.k small{color:#b9c8d6;font-size:14px;white-space:nowrap}
+.k.new .b{animation:f .7s}@keyframes f{0%{transform:scale(1.35)}}
+#me{margin-top:10px;font-weight:600;min-height:3em}#me span{color:#8fd94f}
+@media(max-width:760px){.cs{gap:6px}.c{padding:6px 7px}.k{gap:6px}.k b,.k small{display:none}.k .n{font-size:22px;width:11px}#me{font-size:15px;line-height:1.4}}
+</style>
+<header class="band top"><div class="in"><h1>Seahawks playoff picture</h1>
+<p>Pick winners below. The seeds and matchups change with every tap.</p><p id="up" style="font-size:14px;color:#b9c8d6;margin-top:4px">Loading scores</p></div></header>
+<div class="bd"><div class="in"><div class="cs" id="bd"></div><p id="me" aria-live="polite"></p></div></div>
+
+<style>
+.pre{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:26px}
+.pre button{min-height:56px;border:1px solid var(--line);border-radius:10px;background:var(--btn);line-height:1.25;padding:6px 4px}.pre small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.wk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:10px 0 24px}
+.p{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.p button{min-height:48px;border:0;background:var(--btn);padding:0 4px;font-size:15px}.p button+button{border-left:1px solid var(--line)}
+.p button[aria-pressed=true]{background:#69be28;color:#00182f}.p button:focus-visible{outline-offset:-3px}.p i{display:none;font-style:normal}.p small{grid-column:1/-1;border-top:1px solid var(--line);padding:4px 8px;font-size:13px;color:var(--mute);text-align:center}.p.live small{color:light-dark(#b3201c,#ff9a90);font-weight:600}.p button:disabled{cursor:default}.p button:disabled[aria-pressed=false]{color:var(--mute)}.pre button:disabled{opacity:.55;cursor:default}
+@media(max-width:1000px){.wk{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.p span{display:none}.p i{display:inline}}
+@media(max-width:560px){.pre{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<section class="band"><div class="in">
+<h2>Jump to a Seattle finish</h2><p class="q">Fills in one set of results that gets there. <span id="od">Percentages are published odds.</span></p><div class="pre" id="pre"></div>
+<h2>Or pick the games</h2><p class="q">Road team on the left. Tap a pick again to clear it. Finished games lock to the real result.</p>
+<b>Week 17</b><div class="wk" id="w17"></div><b>Week 18</b><div class="wk" id="w18"></div>
+</div></section>
+
+<style>
+.po{border-top:1px solid var(--line)}.rd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:center}
+.rd h3{font-size:22px;margin-bottom:8px}.mt{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:12px}
+.mt button{display:flex;width:100%;align-items:center;gap:12px;min-height:48px;padding:6px 12px;border:0;background:var(--btn);text-align:left}.mt button+button{border-top:1px solid var(--line)}
+.mt .n{font-size:24px;width:14px}.mt button[aria-pressed=true]{background:#69be28;color:#00182f}.mt p{padding:12px;color:var(--mute);font-size:15px}
+.wait{color:var(--mute)}
+@media(max-width:760px){.rd{grid-template-columns:minmax(0,1fr);gap:8px}}
+</style>
+<section class="band po"><div class="in"><h2>Play out the bracket</h2><p class="q">Tap who wins. The home team is listed first, and the No. 1 seed always draws the lowest seed left.</p><div class="rd" id="rd"></div>
+<p id="ot" style="margin-top:14px"></p>
+<p style="margin-top:14px;font-size:14px;color:var(--mute)">Results through Monday, December 28, 2026. Week 17 and 18 scores refresh about every minute during games while this page is open, from an unofficial ESPN feed. This is a fan project, not affiliated with the NFL or the Seahawks. Seeds follow the <a href="https://www.nfl.com/standings/tie-breaking-procedures">NFL tiebreaking procedures</a> through strength of schedule. You cannot pick a tie, but a real one counts. If the 49ers finish level with the Bears, the No. 1 seed can hinge on games not listed here. Odds: No. 5, 6 and 7 from <a href="https://heavy.com/sports/nfl/seattle-seahawks/nfc-playoff-picture-standings-seahawks-news-seeds-matchups/">Heavy</a>. Results: <a href="https://github.com/nflverse/nfldata">nflverse</a>, checked against <a href="https://www.nfl.com/standings/conference/2026/REG">NFL.com standings</a>.</p>
+</div></section>
+
+<script>{
+/*eng*/
+const RAW='NE<SEA SF>LA CHI>CAR TB<CIN NO<DET BUF>HOU BAL>IND CLE<JAX ATL<PIT NYJ>TEN ARI>LAC MIA<LV GB<MIN WAS<PHI DAL<NYG DEN<KC DET<BUF CAR>ATL NO>BAL MIN>CHI CIN>HOU PIT<NE GB>NYJ CLE>TB PHI>TEN JAX<DEN LV>LAC SEA>ARI WAS<DAL MIA<SF IND<KC NYG<LA ATL>GB LAC<BUF CAR<CLE NYJ<DET HOU<IND NE<JAX KC>MIA TEN<NYG CIN<PIT SEA<WAS ARI<SF MIN>TB BAL>DAL LV>NO LA<DEN PHI<CHI PIT<CLE IND>WAS TEN<BAL NE>BUF NYJ<CHI JAX>CIN DAL>HOU ARI<NYG LA>PHI GB>TB MIA<MIN KC>LV LAC<SEA DEN<SF DET<CAR ATL>NO TB>DAL PHI<JAX CHI<GB CIN>MIA LV<NE MIN>NO CLE<NYJ IND<PIT HOU>TEN NYG=WAS DEN>LAC DET>ARI SF>SEA BAL>ATL BUF>LA SEA<DEN HOU>JAX CHI>ATL BAL<CLE TEN>IND NYJ<NE NO>NYG CAR>PHI PIT>TB ARI>LA LAC<KC BUF>LV DAL<GB WAS<SF NE<CHI PIT>NO SF<ATL CIN>BAL TB>CAR NYG>HOU IND<MIN MIA>NYJ CLE>TEN DEN>ARI GB<DET LA>LV KC<SEA DAL>PHI CAR<GB BAL<BUF TEN<CIN ARI>DAL MIN<DET IND<JAX LV>NYJ CLE<PIT ATL<TB LAC<LA KC<DEN NE>MIA PHI<WAS CHI>SEA JAX>BAL CIN>ATL DEN>CAR DAL>IND NYJ<KC DET>MIA CLE<NO NYG>PHI LA>WAS HOU>LAC GB>NE ARI<SEA LV<SF TB<CHI BUF>MIN WAS>NYG NE<DET KC>ATL HOU<CLE MIN>GB MIA<IND CAR>NO BUF>NYJ JAX>TEN LA>ARI SEA>LV SF>DAL PIT<CIN LAC>BAL IND<HOU MIA<BUF BAL<CAR NO<CHI TEN<DAL TB<DET ARI<KC PIT<PHI NYJ>LAC LV<DEN JAX<NYG MIN<SF CIN<WAS GB<LA CHI>DET PHI>DAL KC<BUF DEN<PIT NO<CIN BAL<HOU NYG>IND TEN<JAX NYJ>MIA ATL<MIN NE>LAC WAS>ARI SEA<SF LV>CLE CAR>TB KC>LA DET>ATL JAX<CHI CIN<CLE GB>NO SF>NYG LAC<TB WAS<TEN PHI<ARI MIA<DEN CAR<MIN BUF<NE HOU<PIT DAL<SEA MIN>NE TB>BAL NO<CAR ATL<CLE TEN<DET CHI>MIA DEN>NYJ IND>PHI HOU<WAS LAC>LV KC<CIN NYG<SEA LA<SF BUF>GB PIT<JAX SF>LAC SEA>PHI CHI<BUF CIN<CAR MIA<GB JAX>HOU CLE<NYG BAL=PIT NO>TB IND<TEN ATL>WAS NYJ>ARI DAL<LA DEN>LV DET>MIN NE>KC HOU>PHI GB<CHI BUF>DEN LA<SEA TB>ATL CLE<BAL CIN>IND LAC>MIA WAS>MIN ARI<NO NE<NYJ CAR>PIT TEN<LV SF<KC JAX>DAL NYG<DET';
+const DIV={E:['NYG','WAS','DAL','PHI'],N:['CHI','DET','MIN','GB'],S:['CAR','TB','NO','ATL'],W:['SF','SEA','LA','ARI']};
+const NFC=Object.values(DIV).flat(),dv=t=>Object.keys(DIV).find(d=>DIV[d].includes(t));
+const BASE=RAW.split(' ').map(s=>{const[,a,r,h]=s.match(/^(\w+)([<>=])(\w+)$/);return[a,h,r==='>'?1:r==='<'?0:.5]});
+const GM=[['SEA','CAR',17],['DET','CHI',17],['MIN','NYJ',17],['HOU','GB',17],['LA','TB',17],['NYG','DAL',17],['WAS','JAX',17],['PHI','SF',17],['SEA','LA',18],['CHI','MIN',18],['DET','GB',18],['ATL','CAR',18],['PHI','NYG',18],['DAL','WAS',18],['SF','ARI',18]];
+let deep=0,FIN={};
+function seeds(K){
+ const L={},add=(t,o,v)=>(L[t]??=[]).push([o,v]);
+ for(const[a,h,v]of BASE){add(a,h,v);add(h,a,1-v)}
+ for(const k in FIN){const[a,h]=k.split('@');if(!GM.some(g=>g[0]===a&&g[1]===h)){add(a,h,FIN[k]);add(h,a,1-FIN[k])}}
+ GM.forEach(([a,h],i)=>{const d=FIN[a+'@'+h];if(d!==undefined||K[i]){const v=d??(K[i]===a?1:0);add(a,h,v);add(h,a,1-v)}});
+ const pct=(t,f=()=>1)=>{let n=0,s=0;for(const[o,v]of L[t])if(f(o)){n++;s+=v}return n?s/n:0};
+ const cnt=(t,f)=>L[t].filter(g=>f(g[0])).length;
+ const P={};for(const t in L)P[t]=pct(t);
+ const best=(ts,f)=>{const v=ts.map(f),m=Math.max(...v);return ts.filter((_,i)=>v[i]>m-1e-9)};
+ const common=ts=>{const s=ts.map(t=>new Set(L[t].map(g=>g[0])));return o=>s.every(x=>x.has(o))};
+ const sov=t=>{let n=0,s=0;for(const[o,v]of L[t])if(v===1){n++;s+=P[o]}return n?s/n:0};
+ const sos=t=>L[t].reduce((s,g)=>s+P[g[0]],0)/L[t].length;
+ function top(ts,div){
+  if(ts.length===1)return ts[0];
+  const inT=o=>ts.includes(o),conf=t=>pct(t,o=>NFC.includes(o)),cg=common(ts);
+  const h2h=()=>{
+   if(div||ts.length===2)return ts.every(t=>cnt(t,inT))?best(ts,t=>pct(t,inT)):ts;
+   const met=t=>ts.every(o=>o===t||L[t].some(g=>g[0]===o));
+   const w=ts.filter(t=>met(t)&&pct(t,inT)===1);if(w.length)return w;
+   const r=ts.filter(t=>!(met(t)&&pct(t,inT)===0));return r.length?r:ts};
+  const cm=()=>div||ts.every(t=>cnt(t,cg)>=4)?best(ts,t=>pct(t,cg)):ts;
+  const steps=div?[h2h,()=>best(ts,t=>pct(t,o=>DIV[dv(t)].includes(o))),cm,()=>best(ts,conf)]:[h2h,()=>best(ts,conf),cm];
+  for(const s of steps){const r=s();if(r.length<ts.length)return top(r,div)}
+  deep++;
+  for(const f of[sov,sos]){const r=best(ts,f);if(r.length<ts.length)return top(r,div)}
+  return ts[0]}
+ const order=(ts,div)=>{const out=[];ts=[...ts];while(ts.length){
+   let c=best(ts,t=>P[t]);
+   if(!div){const g={};c.forEach(t=>(g[dv(t)]??=[]).push(t));c=Object.values(g).map(x=>top(x,true))}
+   const w=top(c,div);out.push(w);ts=ts.filter(t=>t!==w)}return out};
+ const win=Object.values(DIV).map(d=>order(d,true)[0]);
+ const all=[...order(win,false),...order(NFC.filter(t=>!win.includes(t)),false)];
+ const rec=t=>{let w=0,l=0,d=0;for(const[,v]of L[t])v===1?w++:v===0?l++:d++;return w+'-'+l+(d?'-'+d:'')};
+ return{all,rec}}
+/*end*/
+const T={SF:['49ers','#aa0000'],CHI:['Bears','#0b162a'],CAR:['Panthers','#00699e'],NYG:['Giants','#0b2265'],DET:['Lions','#006aa5'],MIN:['Vikings','#4f2683'],SEA:['Seahawks','#2f7410'],LA:['Rams','#003594'],GB:['Packers','#203731'],WAS:['Commanders','#5a1414'],NYJ:['Jets'],HOU:['Texans'],TB:['Buccaneers'],DAL:['Cowboys'],JAX:['Jaguars'],PHI:['Eagles'],ATL:['Falcons'],ARI:['Cardinals']};
+const $=i=>document.getElementById(i),nm=t=>T[t][0],ab=t=>t==='LA'?'LAR':t,bg=t=>`<span class="b" style="--c:${T[t][1]}">${ab(t)}</span>`;
+let K={},W={},old=[],RES={};
+const base='CAR,CHI,MIN,HOU,TB,NYG,JAX,SF,LA,CHI,DET,CAR,NYG,WAS,SF'.split(','),mk=o=>Object.fromEntries(base.map((t,i)=>[i,o[i]||t]));
+const PRE=[['No. 5','13%',mk({0:'SEA',8:'SEA',10:'GB'})],['No. 6','29%',mk({0:'SEA',8:'SEA'})],['No. 7','53%',mk({0:'SEA',9:'MIN'})],['Out','lose both',mk({3:'GB',10:'GB'})],['Today','clear picks',{}]];
+/*pre*/
+const at=k=>{const i=seeds(k).all.indexOf('SEA')+1;return i<=7?i:0},KEY=[0,1,2,3,8,9,10];
+const reach=(t,k)=>{if(at(k)===t)return k;for(let n=0;n<128;n++){const c={...k};KEY.forEach((g,j)=>{c[g]=GM[g][n>>j&1]});if(at(c)===t)return c}return null};
+function presets(){const any=GM.some(([a,h])=>FIN[a+'@'+h]!==undefined);
+ [5,6,7,0].forEach((t,i)=>{PRE[i][2]=reach(t,PRE[i][2]||mk({}));if(any)PRE[i][1]=PRE[i][2]?'still possible':'ruled out'});
+ if(any)$('od').textContent='';
+ $('pre').innerHTML=PRE.map((p,i)=>`<button id="pre${i}" data-p="${i}"${p[2]?'':' disabled'}>${p[0]}<small>${p[1]}</small></button>`).join('')}
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),num=x=>Number.isInteger(x)?x:'?';
+const kf=new Intl.DateTimeFormat('en-US',{weekday:'short',hour:'numeric',minute:'2-digit'});
+const foot=r=>!r?'':r.status==='final'?`Final ${num(r.away)}–${num(r.home)}`:r.status==='live'?`Live ${num(r.away)}–${num(r.home)} ${esc(r.detail)}`:r.kickoff?kf.format(new Date(r.kickoff)):'Time not set';
+function load(d){RES=d.games||{};FIN={};for(const k in RES){const r=RES[k];if(r.status==='final'&&Number.isInteger(r.away)&&Number.isInteger(r.home))FIN[k]=r.away>r.home?1:r.away<r.home?0:.5}
+ $('up').textContent='Scores last checked '+new Date(d.updated).toLocaleString('en-US',{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}
+const pair=(r,h,a,hs,as)=>{const b=(t,s)=>`<button id="${r}-${t}" data-r="${r}" data-t="${t}" aria-pressed="${W[r]===t}"><span class="n">${s}</span>${bg(t)}${nm(t)}</button>`;return`<div class="mt">${b(h,hs)}${b(a,as)}</div>`};
+function draw(){
+ const{all,rec}=seeds(K),f=all.slice(0,7),sd=t=>f.indexOf(t)+1;
+ const kk=(t,i)=>`<div class="k${old.length&&old[i]!==t?' new':''}"><span class="n">${i+1}</span>${bg(t)}<b>${nm(t)}</b><small>${rec(t)}</small></div>`;
+ $('bd').innerHTML=[[1,6],[2,5],[3,4],[0]].map(m=>`<div class="c${m.some(i=>f[i]==='SEA')?' sea':''}"><h3>${m.length>1?ab(f[m[1]])+' at '+ab(f[m[0]]):'Bye'}</h3>${m.map(i=>kk(f[i],i)).join('')}</div>`).join('');old=f;
+ const s=sd('SEA');
+ $('me').innerHTML=s?`<span>Seattle is No. ${s}</span> at ${rec('SEA')} and opens at the No. ${8-s+1} ${nm(f[8-s])}.${s===7?` Win, and it's likely at the No. 1 ${nm(f[0])} next.`:''}`:`<span>Seattle is out</span> at ${rec('SEA')}. The ${nm(f[6])} take the last spot at ${rec(f[6])}.`;
+ for(const w of[17,18])$('w'+w).innerHTML=GM.map(([a,h,k],i)=>{if(k!==w)return'';const r=RES[a+'@'+h],v=FIN[a+'@'+h],on=t=>v===undefined?K[i]===t:v===(t===a?1:0);return`<div class="p${r?.status==='live'?' live':''}" role="group" aria-label="${nm(a)} at ${nm(h)}">${[a,h].map(t=>`<button id="g${i}-${t}" data-g="${i}" data-t="${t}" aria-label="${nm(t)}" aria-pressed="${on(t)}"${v===undefined?'':' disabled'}><span>${nm(t)}</span><i>${ab(t)}</i></button>`).join('')}<small>${foot(r)}</small></div>`}).join('');
+ const wc=[[1,6],[2,5],[3,4]].map(([x,y],i)=>['wc'+i,f[x],f[y]]);
+ const ok=(r,m)=>{if(!m||!m.includes(W[r]))delete W[r];return W[r]};
+ const w1=wc.map(([r,h,a])=>ok(r,[h,a])),hs=t=>[t,sd(t)];
+ let dv2=[];if(w1.every(Boolean)){const l=[...w1].sort((a,b)=>sd(a)-sd(b));dv2=[['dv0',f[0],l[2]],['dv1',l[0],l[1]]]}
+ const w2=['dv0','dv1'].map((r,i)=>ok(r,dv2[i]?.slice(1)));
+ let ch=null;if(w2.every(Boolean)){const l=[...w2].sort((a,b)=>sd(a)-sd(b));ch=['ch',...l]}
+ const wn=ok('ch',ch?.slice(1)),P=([r,h,a])=>pair(r,h,a,sd(h),sd(a));
+ $('rd').innerHTML=`<div><h3>Wild card</h3>${wc.map(P).join('')}</div><div><h3>Divisional</h3>${dv2.length?dv2.map(P).join(''):`<div class="mt"><p>${nm(f[0])} host the lowest seed left.</p></div><div class="mt"><p>The other two winners meet.</p></div>`}</div><div><h3>NFC championship</h3>${ch?P(ch):`<div class="mt"><p>Pick the divisional winners.</p></div>`}${wn?`<b>${nm(wn)} go to the Super Bowl.</b>`:''}</div>`;
+ const o=all.slice(7).filter(t=>['SEA','LA','GB','WAS','NYG','MIN'].includes(t));
+ $('ot').innerHTML=`<b>Outside the field with these picks:</b> ${o.map(t=>`${nm(t)} (${rec(t)})`).join(', ')}.`;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.p){K={...PRE[d.p][2]}}else if(d.g){K[d.g]===d.t?delete K[d.g]:K[d.g]=d.t}else if(d.r){W[d.r]===d.t?delete W[d.r]:W[d.r]=d.t}else return;
+ draw();try{localStorage.setItem('nfcPicks',JSON.stringify({K,W}))}catch{}$(b.id)?.focus({preventScroll:true})});
+try{const d=JSON.parse(localStorage.getItem('nfcPicks'));if(d?.K){K=d.K;W=d.W||{}}}catch{}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({K,W}));presets();draw();
+(async()=>{
+ let d;try{const r=await fetch('results.json',{cache:'no-store'});if(!r.ok)throw 0;d=await r.json();load(d);presets();draw()}catch{$('up').textContent='Scores could not load. Reload to try again.';return}
+ const F=await import('./feed.mjs');
+ const poll=async()=>{try{let ch=false;for(const w of F.openWeeks(d)){const r=await fetch(F.feedUrl(w));if(!r.ok)throw 0;ch=F.merge(d,await r.json())||ch}
+  d.updated=new Date().toISOString();load(d);if(ch){presets();draw()}}catch{/* keep the saved scores */}};
+ await poll();setInterval(()=>{if(!document.hidden&&F.inWindow(d))poll()},60000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&F.inWindow(d))poll()});
+})();
+hot?.ready?.(d=>{if(d?.W){K=d.K;W=d.W;draw()}});
+}</script>
+</body></html>
